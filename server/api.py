@@ -1,5 +1,6 @@
 """
 Flask API for FHE-SaaS-Analytics using a pluggable backend.
+
 This module exposes a REST endpoint for computing a weighted sum on
 encrypted inputs. Clients submit base64-encoded ciphertexts and
 plaintext weights; the server performs the homomorphic computation

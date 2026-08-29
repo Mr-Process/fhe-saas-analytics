@@ -1,3 +1,4 @@
+"""Demo of the encrypted weighted sum using FHE."""
 from client.sdk import FHEClient
 from server.evaluator import FHEEvaluator
 

@@ -13,6 +13,8 @@ weighted_sum. For now, these methods raise NotImplementedError.
 from typing import List, Any
 
 class OpenFHEBackend:
+    """Backend implementation for OpenFHE."""
+
     def __init__(self, **kwargs) -> None:
         """Initialize OpenFHE context and keys."""
         raise NotImplementedError("OpenFHE backend is not implemented yet.")
