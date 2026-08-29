@@ -23,9 +23,11 @@ except ImportError:
 
 class FHEEvaluator:
     """
-    Evaluator for performing encrypted computations. The evaluator requires
-    access to the encryption context but never the secret key.  The context
-    parameters and public keys must be provided by the client.
+    Evaluator for performing encrypted computations.
+
+    The evaluator requires access to the encryption context but never the
+    secret key.  The context parameters and public keys must be provided
+    by the client.
     """
 
     def __init__(self, context_params: dict) -> None:
@@ -50,6 +52,7 @@ class FHEEvaluator:
     def max_circuit_depth(self) -> int:
         """
         Return the max multiplicative depth supported by the current context.
+
         Pyfhel stores CKKS chain in 'qi_sizes'. For BFV, an estimate is returned.
         """
         if hasattr(self.he, "qi_sizes"):
@@ -60,6 +63,7 @@ class FHEEvaluator:
             return 1  # Default/fallback
 
     def check_circuit_depth(self, required_depth: int, analytic_name: str):
+        """Check if circuit depth is valid for the current context."""
         max_depth = self.max_circuit_depth()
         if required_depth > max_depth:
             raise RuntimeError(
@@ -70,6 +74,7 @@ class FHEEvaluator:
     def deserialize_ciphertexts(self, data: List[bytes]) -> List['PyCtxt']:
         """
         Deserialize a list of ciphertext byte strings into Pyfhel ciphertexts.
+
         :param data: list of byte strings.
         :return: list of ciphertext objects.
         """
@@ -83,6 +88,7 @@ class FHEEvaluator:
     def sum_encrypted(self, ciphertexts: List['PyCtxt']) -> 'PyCtxt':
         """
         Homomorphically sum a list of ciphertexts.
+
         :param ciphertexts: list of ciphertext objects.
         :return: ciphertext representing the sum of all inputs.
         """
@@ -97,6 +103,7 @@ class FHEEvaluator:
     def average_encrypted(self, ciphertexts: List['PyCtxt']) -> 'PyCtxt':
         """
         Homomorphically compute the average of ciphertexts.
+
         Note: For the CKKS scheme, division by a scalar is implemented by
         multiplying with its reciprocal.  This does not work for BFV which
         requires modular inverse and thus is not supported here.
@@ -112,6 +119,7 @@ class FHEEvaluator:
     def weighted_sum(self, ciphertexts: List['PyCtxt'], weights: List[float]) -> 'PyCtxt':
         """
         Homomorphically compute a weighted sum of ciphertexts.
+
         Each ciphertext is multiplied by a corresponding plaintext weight and
         the products are summed. This requires a homomorphic multiplication
         of ciphertext by a plaintext constant (supported for CKKS and BFV schemes).

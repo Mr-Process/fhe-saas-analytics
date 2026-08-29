@@ -9,7 +9,10 @@ from client.sdk import FHEClient
 from server.evaluator import FHEEvaluator
 
 class PyfhelBackend:
+    """Backend implementation for Pyfhel."""
+
     def __init__(self, context_params: dict | None = None):
+        """Initialize Pyfhel backend."""
         # Default context parameters if none provided
         self.context_params = context_params or {"scheme": "CKKS", "n": 2**14, "scale": 2**30}
         self.client = FHEClient(self.context_params)

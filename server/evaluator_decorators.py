@@ -1,8 +1,10 @@
+"""Decorators for FHE evaluator functions."""
 from functools import wraps
 
 _ANALYTIC_DEPTH_REGISTRY = {}
 
 def enforce_depth(required_depth, analytic_name=None):
+    """Enforce circuit depth for FHE operations."""
     def decorator(func):
         @wraps(func)
         def wrapper(self, *args, **kwargs):
@@ -15,4 +17,5 @@ def enforce_depth(required_depth, analytic_name=None):
     return decorator
 
 def get_analytic_depth_registry():
+    """Get the analytic depth registry."""
     return dict(_ANALYTIC_DEPTH_REGISTRY)

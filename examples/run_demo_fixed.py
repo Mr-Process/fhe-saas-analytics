@@ -12,6 +12,7 @@ from server.circuits.weighted_sum_v1 import weighted_sum_v1
 
 
 def main() -> None:
+    """Run fixed point demo."""
     # Instantiate client with BFV scheme for exact fixed-point arithmetic
     client = FHEClient(scheme="BFV")
 
